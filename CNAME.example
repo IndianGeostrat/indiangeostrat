@@ -1,0 +1,10 @@
+# FREE CUSTOM DOMAIN EXAMPLE
+# Once you register a free domain (e.g. from DigitalPlat dpdns.org, EU.org, or work.gd):
+# 1. Rename this file to "CNAME" (no extension) containing ONLY your domain on line 1, e.g.:
+#    indiangeostrat.dpdns.org
+# 2. Add DNS records pointing to GitHub Pages (OR connect directly in Cloudflare Pages — recommended!):
+#    - For subdomain (e.g. news.dpdns.org or indiangeostrat.dpdns.org):
+#      CNAME  @ (or subdomain)  ->  indiangeostrat.github.io
+#    - For apex domain: A records -> 185.199.108.153 / .109.153 / .110.153 / .111.153
+# 3. Also update "canonicalUrl" inside publish.html (Site Settings) or editions.json.
+indiangeostrat.github.io

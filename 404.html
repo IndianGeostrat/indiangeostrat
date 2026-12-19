@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Redirecting — Indian Geostrat</title>
+  <meta name="robots" content="noindex">
+  <script>
+    // Preserve ?date= or ?edition= query params when redirecting unknown subpaths on GitHub Pages
+    (function () {
+      var p = window.location.pathname;
+      var base = p.indexOf('/indiangeostrat/') === 0 ? '/indiangeostrat/' : '/';
+      var target = base + window.location.search + window.location.hash;
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body style="font-family:system-ui,sans-serif;background:#020611;color:#f1f5f9;display:grid;place-items:center;min-height:100vh;margin:0;text-align:center;padding:24px;">
+  <div>
+    <h1 style="margin:0 0 8px;">Indian Geostrat</h1>
+    <p style="opacity:.8;">Taking you to today’s edition…</p>
+    <a href="./" style="color:#FF9933;">Open Homepage</a>
+  </div>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "name": "Indian Geostrat — Daily Digital Editions",
+  "short_name": "Indian Geostrat",
+  "description": "Curated daily newspapers and geopolitical briefings in English, Bengali, and Hindi.",
+  "start_url": "./?edition=today",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#020611",
+  "theme_color": "#0b1f1a",
+  "icons": [
+    {
+      "src": "./favicon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./ig-logo-emblem.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

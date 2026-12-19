@@ -1,0 +1,181 @@
+{
+  "schemaVersion": 2,
+  "site": {
+    "name": "Indian Geostrat",
+    "canonicalUrl": "https://indiangeostrat.github.io/indiangeostrat/",
+    "githubRepo": "IndianGeostrat/indiangeostrat",
+    "githubBranch": "main",
+    "updatedAt": "2026-12-19T17:01:00Z",
+    "tickerAnnouncement": "",
+    "dailyHeadline": "",
+    "dailyBriefingText": "",
+    "fallbackDriveUrl": "https://drive.google.com/drive/folders/1U1QpLOE2BYQ7E00MIEyGSkva1Z5CxGCc?usp=drive_link",
+    "driveFeedUrl": "",
+    "priceInr": 10,
+    "freeTrialDays": 30,
+    "festiveTheme": true
+  },
+  "editions": {
+    "2026-08-26": {
+      "url": "https://drive.google.com/drive/folders/1Uk8a4_KIQM1btwTeoHAa2xs7mTVPKEiZ?usp=drive_link",
+      "title": "August 26, 2026 Edition",
+      "languages": ["eng", "hin", "ben"],
+      "papers": {},
+      "notes": ""
+    },
+    "2026-08-27": {
+      "url": "https://drive.google.com/drive/folders/1EvqBBptoH4hyShYMkTcf-gZ14XVC0_N0?usp=drive_link",
+      "title": "August 27, 2026 Edition",
+      "languages": ["eng", "hin", "ben"],
+      "papers": {},
+      "notes": ""
+    },
+    "2026-08-28": {
+      "url": "https://drive.google.com/drive/folders/1G_Oym3M0gBjI9B5aQnTxSbzrWUWjy22F?usp=drive_link",
+      "title": "August 28, 2026 Edition",
+      "languages": ["eng", "hin", "ben"],
+      "papers": {},
+      "notes": ""
+    },
+    "2026-08-29": {
+      "url": "https://drive.google.com/drive/folders/1lfo7E0nlllfLtoTaEOA9mGLTQFbWu65Z?usp=drive_link",
+      "title": "August 29, 2026 Edition",
+      "languages": ["eng", "hin", "ben"],
+      "papers": {},
+      "notes": ""
+    },
+    "2026-08-30": {
+      "url": "https://drive.google.com/drive/folders/1bjNGwWjE5J6Q0HCIPXSCnQ-WxrZ1LZCJ?usp=drive_link",
+      "title": "August 30, 2026 Edition",
+      "languages": ["eng", "hin", "ben"],
+      "papers": {},
+      "notes": ""
+    },
+    "2026-08-31": {
+      "url": "https://drive.google.com/drive/folders/10Y4z7LsfM3Kbsb7BKORcACVYRZPHq87I?usp=drive_link",
+      "title": "August 31, 2026 Edition",
+      "languages": ["eng", "hin", "ben"],
+      "papers": {},
+      "notes": ""
+    },
+    "2026-09-01": {
+      "url": "https://drive.google.com/drive/folders/1f03HiqnI0nBaFwY3yfAI1JZwFtEo2-KJ?usp=drive_link",
+      "title": "September 1, 2026 Edition",
+      "languages": ["eng", "hin", "ben"],
+      "papers": {},
+      "notes": ""
+    },
+    "2026-09-02": {
+      "url": "https://drive.google.com/drive/folders/1VhyTjS_IKcoOmd9p-Il2wNz7WR8tED_i?usp=drive_link",
+      "title": "September 2, 2026 Edition",
+      "languages": ["eng", "hin", "ben"],
+      "papers": {},
+      "notes": ""
+    },
+    "2026-09-12": {
+      "url": "https://drive.google.com/drive/folders/115K7eZCwSWNImqOKfY5xFTvMC3qmAX0A?usp=drive_link",
+      "title": "September 12, 2026 Edition",
+      "languages": ["eng", "hin", "ben"],
+      "papers": {},
+      "notes": ""
+    },
+    "2026-09-13": {
+      "url": "https://drive.google.com/drive/folders/16Xcv5uf5ihGSAa1eHoraVBBtKNxmUBmi?usp=drive_link",
+      "title": "September 13, 2026 Edition",
+      "languages": ["eng", "hin", "ben"],
+      "papers": {},
+      "notes": ""
+    },
+    "2026-09-14": {
+      "url": "https://drive.google.com/drive/folders/194xa1RjfoWh9G3dqpGii6vp2oXjn701u",
+      "title": "September 14, 2026 Edition",
+      "languages": ["eng", "hin", "ben"],
+      "papers": {},
+      "notes": ""
+    },
+    "2026-09-15": {
+      "url": "https://drive.google.com/drive/folders/1cFvqwMuoXKoRnsEpgjaGbiIJNYyDEB_I?usp=drive_link",
+      "title": "September 15, 2026 Edition",
+      "languages": ["eng", "hin", "ben"],
+      "papers": {},
+      "notes": ""
+    },
+    "2026-09-16": {
+      "url": "https://drive.google.com/drive/folders/1HtQCoLuOXh5z2sA3p_eBRngXBifDd-Rm?usp=drive_link",
+      "title": "September 16, 2026 Edition",
+      "languages": ["eng", "hin", "ben"],
+      "papers": {},
+      "notes": ""
+    },
+    "2026-09-17": {
+      "url": "https://drive.google.com/drive/folders/1cSOxQNhWXNB1aDHKA2-ZH8cgB4klQQpH?usp=drive_link",
+      "title": "September 17, 2026 Edition",
+      "languages": ["eng", "hin", "ben"],
+      "papers": {},
+      "notes": ""
+    },
+    "2026-09-18": {
+      "url": "https://drive.google.com/drive/folders/1CBZ1Ctb79h4M3QN8tZOZpIZy-EF-TP5v?usp=drive_link",
+      "title": "September 18, 2026 Edition",
+      "languages": ["eng", "hin", "ben"],
+      "papers": {},
+      "notes": ""
+    },
+    "2026-09-19": {
+      "url": "https://drive.google.com/drive/folders/1n0IQmbGemL5CT4AVjI2smS81nYpkK5tO?usp=drive_link",
+      "title": "September 19, 2026 Edition",
+      "languages": ["eng", "hin", "ben"],
+      "papers": {},
+      "notes": ""
+    },
+    "2026-09-20": {
+      "url": "https://drive.google.com/drive/folders/1UKIKjkTsVEcJCNZRsQF_4ypuHBmbil2O?usp=drive_link",
+      "title": "September 20, 2026 Edition",
+      "languages": ["eng", "hin", "ben"],
+      "papers": {},
+      "notes": ""
+    },
+    "2026-09-21": {
+      "url": "https://drive.google.com/drive/folders/1c9CFhBrTdAw4PEoVgJR2Y4EnjRIIHoDF?usp=drive_link",
+      "title": "September 21, 2026 Edition",
+      "languages": ["eng", "hin", "ben"],
+      "papers": {},
+      "notes": ""
+    },
+    "2026-09-22": {
+      "url": "https://drive.google.com/drive/folders/1ejeC_p2ZdeFe27RtQON-tZ_2N6fpmxil?usp=drive_link",
+      "title": "September 22, 2026 Edition",
+      "languages": ["eng", "hin", "ben"],
+      "papers": {},
+      "notes": ""
+    },
+    "2026-09-23": {
+      "url": "https://drive.google.com/drive/folders/1SDy_M1o9yTefC4wgj3akXrs_38n8fw3V?usp=drive_link",
+      "title": "September 23, 2026 Edition",
+      "languages": ["eng", "hin", "ben"],
+      "papers": {},
+      "notes": ""
+    },
+    "2026-09-24": {
+      "url": "https://drive.google.com/drive/folders/1c_IAXmF0YTcwNMBFWIWLo1FxkWxZ6jn7?usp=drive_link",
+      "title": "September 24, 2026 Edition",
+      "languages": ["eng", "hin", "ben"],
+      "papers": {},
+      "notes": ""
+    },
+    "2026-09-25": {
+      "url": "https://drive.google.com/drive/folders/1Izx9STuTLVPmqDkcgPxMT2wAQQbV-p_r?usp=drive_link",
+      "title": "September 25, 2026 Edition",
+      "languages": ["eng", "hin", "ben"],
+      "papers": {},
+      "notes": ""
+    },
+    "2026-09-26": {
+      "url": "https://drive.google.com/drive/folders/1NBiMZYJegcpSweblanrzmAWMenXOKMTc?usp=drive_link",
+      "title": "September 26, 2026 Edition",
+      "languages": ["eng", "hin", "ben"],
+      "papers": {},
+      "notes": ""
+    }
+  }
+}

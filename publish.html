@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Indian Geostrat — Daily Publisher Studio</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#020611">
+  <link rel="icon" type="image/png" sizes="64x64" href="./favicon-64.png">
+  <link rel="shortcut icon" href="./favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            saffron: '#FF9933',
+            obsidian: { 950: '#020611', 900: '#071124', 850: '#0c1830', 800: '#132340' }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background: radial-gradient(circle at 12% 0%, rgba(255,153,51,0.12), transparent 40%),
+                  radial-gradient(circle at 88% 12%, rgba(16,185,129,0.12), transparent 36%),
+                  #020611;
+      color: #f1f5f9;
+      min-height: 100vh;
+    }
+    .panel {
+      background: rgba(11, 20, 42, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(18px);
+    }
+    .field {
+      width: 100%;
+      background: rgba(2, 6, 17, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #f8fafc;
+      border-radius: 0.75rem;
+      padding: 0.7rem 0.9rem;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .field:focus {
+      border-color: #FF9933;
+      box-shadow: 0 0 0 3px rgba(255, 153, 51, 0.18);
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #FF9933, #f59e0b);
+      color: #020611;
+      border-color: transparent;
+      box-shadow: 0 10px 28px rgba(255, 153, 51, 0.25);
+    }
+    .badge-unsaved {
+      animation: pulseDot 1.6s ease-in-out infinite;
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased pb-20">
+  <!-- Header -->
+  <header class="sticky top-0 z-30 border-b border-white/10 bg-obsidian-950/90 backdrop-blur-xl">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <img src="./ig-logo-emblem.png" alt="Indian Geostrat" class="w-10 h-10 rounded-full object-cover ring-1 ring-white/15 shrink-0" onerror="this.style.display='none'">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 class="font-serif font-extrabold text-lg sm:text-xl text-white truncate">Daily Publisher Studio</h1>
+            <span id="unsaved-pill" class="hidden badge-unsaved px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30">UNSAVED</span>
+          </div>
+          <p class="text-[11px] font-mono text-slate-400 truncate">Indian Geostrat · Unlimited Free Daily Publishing · <span id="ist-today-badge"></span></p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="./" class="px-3.5 py-2 rounded-xl text-xs font-bold border border-white/15 bg-white/5 hover:bg-white/10 text-slate-200 transition-colors">← View Website</a>
+        <button type="button" onclick="openPublishTab()" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-saffron to-amber-500 text-slate-950 shadow-lg shadow-saffron/25 hover:brightness-110 transition-all">Publish Live</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 space-y-6">
+    <!-- Top Stats Bar -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+      <div class="panel rounded-2xl p-4">
+        <p class="text-[10px] font-mono uppercase tracking-widest text-slate-400">Published Dates</p>
+        <p id="stat-total" class="font-serif text-3xl font-extrabold text-white mt-1">0</p>
+      </div>
+      <div class="panel rounded-2xl p-4">
+        <p class="text-[10px] font-mono uppercase tracking-widest text-slate-400">Latest Edition</p>
+        <p id="stat-latest" class="font-mono text-base sm:text-lg font-bold text-saffron mt-2 truncate">—</p>
+      </div>
+      <div class="panel rounded-2xl p-4">
+        <p class="text-[10px] font-mono uppercase tracking-widest text-slate-400">Today’s Status</p>
+        <p id="stat-today" class="text-sm font-bold text-emerald-400 mt-2 truncate">Checking…</p>
+      </div>
+      <div class="panel rounded-2xl p-4">
+        <p class="text-[10px] font-mono uppercase tracking-widest text-slate-400">Data Source</p>
+        <p id="stat-source" class="text-sm font-bold text-sky-300 mt-2 truncate">Loading…</p>
+      </div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <nav class="flex flex-wrap gap-2" aria-label="Publisher sections">
+      <button type="button" data-tab="editor" class="tab-btn active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border border-white/15 bg-white/5 text-slate-200 transition-all">1. Add / Update Edition</button>
+      <button type="button" data-tab="archive" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border border-white/15 bg-white/5 text-slate-200 transition-all">2. Manage Archive</button>
+      <button type="button" data-tab="settings" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border border-white/15 bg-white/5 text-slate-200 transition-all">3. Daily Banner &amp; Site Settings</button>
+      <button type="button" data-tab="publish" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border border-white/15 bg-white/5 text-slate-200 transition-all">4. Publish Live (Free)</button>
+    </nav>
+
+    <!-- TAB 1: DAILY EDITION EDITOR -->
+    <section id="tab-editor" class="tab-panel grid lg:grid-cols-12 gap-6">
+      <form id="edition-form" class="lg:col-span-7 panel rounded-3xl p-6 sm:p-7 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <p class="font-mono text-[10px] font-bold uppercase tracking-widest text-saffron">Quick Daily Editor</p>
+            <h2 class="font-serif text-2xl font-extrabold text-white mt-0.5">Publish or Edit an Edition</h2>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="setEditorDateOffset(-1)" class="px-2.5 py-1.5 rounded-lg text-[11px] font-mono font-semibold bg-white/5 hover:bg-white/10 border border-white/10">Yesterday</button>
+            <button type="button" onclick="setEditorDateOffset(0)" class="px-2.5 py-1.5 rounded-lg text-[11px] font-mono font-bold bg-saffron/20 text-saffron border border-saffron/40">Today</button>
+            <button type="button" onclick="setEditorDateOffset(1)" class="px-2.5 py-1.5 rounded-lg text-[11px] font-mono font-semibold bg-white/5 hover:bg-white/10 border border-white/10">Tomorrow</button>
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label for="ed-date" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Edition Date (IST)</label>
+            <input id="ed-date" type="date" required class="field font-mono">
+          </div>
+          <div>
+            <label for="ed-title" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Edition Title</label>
+            <input id="ed-title" type="text" placeholder="e.g. Morning Edition — Geopolitics Special" class="field">
+          </div>
+        </div>
+
+        <div>
+          <label for="ed-url" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Main Newspaper Link (Google Drive Folder or PDF URL)</label>
+          <input id="ed-url" type="url" placeholder="https://drive.google.com/drive/folders/..." class="field font-mono text-xs">
+          <p class="text-[11px] text-slate-400 mt-1">Paste one Drive folder containing all languages — or use the optional language-specific PDF links below.</p>
+        </div>
+
+        <div>
+          <span class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Available Languages</span>
+          <div class="flex flex-wrap gap-3">
+            <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 cursor-pointer text-sm">
+              <input id="lang-eng" type="checkbox" checked class="accent-amber-500 w-4 h-4">
+              <span class="w-2 h-2 rounded-full bg-saffron"></span>
+              <span>English (ENG)</span>
+            </label>
+            <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 cursor-pointer text-sm">
+              <input id="lang-hin" type="checkbox" checked class="accent-emerald-500 w-4 h-4">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              <span>Hindi (HIN)</span>
+            </label>
+            <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 cursor-pointer text-sm">
+              <input id="lang-ben" type="checkbox" checked class="accent-sky-400 w-4 h-4">
+              <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+              <span>Bengali (BEN)</span>
+            </label>
+          </div>
+        </div>
+
+        <details class="rounded-2xl border border-white/10 bg-obsidian-950/50 p-4">
+          <summary class="cursor-pointer text-xs font-bold uppercase tracking-wider text-sky-300 select-none">Optional: Separate Links per Language (ENG / HIN / BEN)</summary>
+          <div class="mt-4 space-y-3">
+            <div>
+              <label for="ed-paper-eng" class="block text-[11px] font-semibold text-saffron mb-1">English Paper URL</label>
+              <input id="ed-paper-eng" type="url" placeholder="https://drive.google.com/file/d/..." class="field font-mono text-xs">
+            </div>
+            <div>
+              <label for="ed-paper-hin" class="block text-[11px] font-semibold text-emerald-400 mb-1">Hindi Paper URL</label>
+              <input id="ed-paper-hin" type="url" placeholder="https://drive.google.com/file/d/..." class="field font-mono text-xs">
+            </div>
+            <div>
+              <label for="ed-paper-ben" class="block text-[11px] font-semibold text-sky-400 mb-1">Bengali Paper URL</label>
+              <input id="ed-paper-ben" type="url" placeholder="https://drive.google.com/file/d/..." class="field font-mono text-xs">
+            </div>
+          </div>
+        </details>
+
+        <div>
+          <label for="ed-notes" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Short Edition Summary / Papers Included (Optional)</label>
+          <textarea id="ed-notes" rows="2" placeholder="e.g. The Hindu, Indian Express, Anandabazar Patrika, Dainik Jagran" class="field resize-y"></textarea>
+        </div>
+
+        <div class="flex flex-wrap gap-3 pt-1">
+          <button type="submit" class="px-6 py-3 rounded-xl font-extrabold text-sm bg-gradient-to-r from-saffron to-amber-500 text-slate-950 shadow-lg shadow-saffron/25 hover:brightness-110 transition-all">Save Edition to Draft</button>
+          <button type="button" onclick="saveAndGoPublish()" class="px-5 py-3 rounded-xl font-bold text-sm bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-500/30 transition-all">Save &amp; Go Publish Live →</button>
+          <button type="button" onclick="clearEditionForm()" class="px-4 py-3 rounded-xl font-semibold text-xs border border-white/15 text-slate-300 hover:bg-white/5">Reset</button>
+        </div>
+      </form>
+
+      <!-- Live Preview + Permanent Daily Links -->
+      <aside class="lg:col-span-5 space-y-5">
+        <div class="panel rounded-3xl p-6 space-y-4">
+          <p class="font-mono text-[10px] font-bold uppercase tracking-widest text-emerald-400">Live Card Preview</p>
+          <div id="edition-preview" class="rounded-2xl bg-obsidian-800/90 border border-saffron/45 p-5 space-y-3"></div>
+          <p class="text-xs text-slate-400 leading-relaxed">When a visitor clicks this date card on your site, it opens the main Drive folder — or shows a clean language selector if you added separate ENG / HIN / BEN links.</p>
+        </div>
+
+        <div class="panel rounded-3xl p-6 space-y-3">
+          <p class="font-mono text-[10px] font-bold uppercase tracking-widest text-sky-300">Shareable Daily Links</p>
+          <p class="text-xs text-slate-400">Use the permanent link below on YouTube, Instagram, WhatsApp, and Telegram — it automatically points to today’s latest newspaper every day!</p>
+          <div class="space-y-2.5">
+            <div>
+              <label class="block text-[10px] font-mono uppercase text-slate-400 mb-1">Always Today’s Edition (Permanent Link)</label>
+              <div class="flex gap-2">
+                <input id="share-today-url" readonly class="field font-mono text-[11px] py-2">
+                <button type="button" onclick="copyTextById('share-today-url', 'Permanent daily link copied!')" class="px-3 rounded-xl bg-saffron text-slate-950 font-bold text-xs shrink-0">Copy</button>
+              </div>
+            </div>
+            <div>
+              <label class="block text-[10px] font-mono uppercase text-slate-400 mb-1">Selected Date Permalink</label>
+              <div class="flex gap-2">
+                <input id="share-date-url" readonly class="field font-mono text-[11px] py-2">
+                <button type="button" onclick="copyTextById('share-date-url', 'Date permalink copied!')" class="px-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs shrink-0 border border-white/15">Copy</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- TAB 2: MANAGE ARCHIVE -->
+    <section id="tab-archive" class="tab-panel hidden panel rounded-3xl p-6 sm:p-7 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <p class="font-mono text-[10px] font-bold uppercase tracking-widest text-saffron">Edition Vault</p>
+          <h2 class="font-serif text-2xl font-extrabold text-white mt-0.5">All Published Editions</h2>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <input id="archive-search" type="search" placeholder="Search date, title, notes..." oninput="renderArchiveTable()" class="field sm:w-64 py-2 text-xs">
+          <button type="button" onclick="setTab('editor'); setEditorDateOffset(0);" class="px-4 py-2 rounded-xl bg-saffron text-slate-950 text-xs font-extrabold">+ Add Today</button>
+        </div>
+      </div>
+      <div id="archive-list" class="space-y-2.5 max-h-[540px] overflow-y-auto pr-1"></div>
+    </section>
+
+    <!-- TAB 3: SITE SETTINGS & DAILY BANNER -->
+    <section id="tab-settings" class="tab-panel hidden panel rounded-3xl p-6 sm:p-7 space-y-6">
+      <div>
+        <p class="font-mono text-[10px] font-bold uppercase tracking-widest text-saffron">Daily Website Controls</p>
+        <h2 class="font-serif text-2xl font-extrabold text-white mt-0.5">Ticker, Domain &amp; Theme Settings</h2>
+        <p class="text-sm text-slate-400 mt-1">Change daily announcements, audio digest, domain URL, or toggle the Christmas theme without editing HTML.</p>
+      </div>
+
+      <form id="settings-form" class="grid md:grid-cols-2 gap-5">
+        <div class="md:col-span-2">
+          <label for="set-ticker" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Daily Breaking Ticker Message (Optional)</label>
+          <input id="set-ticker" type="text" placeholder="e.g. TODAY SPECIAL: Budget 2027 Geopolitical Analysis + All 3 Languages Uploaded!" class="field">
+        </div>
+        <div>
+          <label for="set-headline" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Hero Daily Highlight Badge (Optional)</label>
+          <input id="set-headline" type="text" placeholder="e.g. Morning Briefing Updated · Dec 19" class="field">
+        </div>
+        <div>
+          <label for="set-canonical" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Website Domain / Canonical URL</label>
+          <input id="set-canonical" type="url" placeholder="https://indiangeostrat.github.io/indiangeostrat/" class="field font-mono text-xs">
+        </div>
+        <div class="md:col-span-2">
+          <label for="set-briefing" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Custom Audio Briefing Script (Optional — Spoken by Play Button)</label>
+          <textarea id="set-briefing" rows="2" placeholder="Leave blank for automatic daily greeting with today's IST date." class="field resize-y"></textarea>
+        </div>
+        <div>
+          <label for="set-fallback" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Master Fallback Google Drive Folder URL</label>
+          <input id="set-fallback" type="url" class="field font-mono text-xs">
+        </div>
+        <div>
+          <label for="set-drive-feed" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Google Apps Script Auto-Sync URL (Optional)</label>
+          <input id="set-drive-feed" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="field font-mono text-xs">
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label for="set-price" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Monthly Price (₹)</label>
+            <input id="set-price" type="number" min="0" step="1" class="field font-mono">
+          </div>
+          <div>
+            <label for="set-trial" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Free Trial Days</label>
+            <input id="set-trial" type="number" min="0" step="1" class="field font-mono">
+          </div>
+        </div>
+        <div class="flex items-end">
+          <label class="inline-flex items-center gap-3 px-4 py-3 rounded-xl bg-white/5 border border-white/10 cursor-pointer w-full">
+            <input id="set-festive" type="checkbox" class="accent-amber-500 w-4 h-4">
+            <div>
+              <span class="block text-sm font-bold text-white">Christmas &amp; New Year Theme</span>
+              <span class="block text-[11px] text-slate-400">Turn off anytime after the holidays</span>
+            </div>
+          </label>
+        </div>
+        <div class="md:col-span-2 flex flex-wrap gap-3 pt-2">
+          <button type="submit" class="px-6 py-3 rounded-xl font-extrabold text-sm bg-gradient-to-r from-saffron to-amber-500 text-slate-950 shadow-lg">Save Site Settings to Draft</button>
+          <button type="button" onclick="openPublishTab()" class="px-5 py-3 rounded-xl font-bold text-sm border border-emerald-500/40 bg-emerald-500/15 text-emerald-300 hover:bg-emerald-500/25">Go Publish Live →</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- TAB 4: PUBLISH LIVE (FREE & UNLIMITED) -->
+    <section id="tab-publish" class="tab-panel hidden space-y-6">
+      <!-- Option A: Direct GitHub Pages Publish -->
+      <div class="panel rounded-3xl p-6 sm:p-7 space-y-5">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 mb-2">RECOMMENDED · FREE · 5,000 EDITS/HOUR</span>
+            <h2 class="font-serif text-2xl font-extrabold text-white">One-Click Publish Directly to Your Live Website</h2>
+            <p class="text-sm text-slate-400 mt-1">Updates <code class="font-mono text-saffron">editions.json</code> inside your public GitHub Pages repo. Your browser connects straight to GitHub — your token is <strong>never</strong> stored on the website.</p>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-4">
+          <div>
+            <label for="gh-repo" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">GitHub Repo (owner/name)</label>
+            <input id="gh-repo" type="text" placeholder="IndianGeostrat/indiangeostrat" class="field font-mono text-xs">
+          </div>
+          <div>
+            <label for="gh-branch" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Branch</label>
+            <input id="gh-branch" type="text" placeholder="main" class="field font-mono text-xs">
+          </div>
+          <div>
+            <label for="gh-path" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">File Path</label>
+            <input id="gh-path" type="text" placeholder="editions.json" class="field font-mono text-xs">
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4">
+          <div>
+            <label for="gh-token" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Fine-Grained GitHub Token (kept ONLY in your browser)</label>
+            <input id="gh-token" type="password" autocomplete="off" placeholder="github_pat_..." class="field font-mono text-xs">
+            <label class="inline-flex items-center gap-2 mt-2 text-xs text-slate-400 cursor-pointer">
+              <input id="gh-remember" type="checkbox" checked class="accent-amber-500">
+              <span>Remember token on this device only (localStorage)</span>
+            </label>
+          </div>
+          <div>
+            <label for="gh-message" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Publish Note / Commit Message</label>
+            <input id="gh-message" type="text" placeholder="Publish daily newspaper edition" class="field text-sm">
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-3">
+          <button type="button" id="btn-gh-publish" onclick="publishToGitHub()" class="px-6 py-3 rounded-xl font-extrabold text-sm bg-gradient-to-r from-emerald-400 to-teal-400 text-slate-950 shadow-lg shadow-emerald-500/20 hover:brightness-110 transition-all">Publish Live to Website Now</button>
+          <button type="button" onclick="pullFromGitHub()" class="px-5 py-3 rounded-xl font-bold text-sm bg-white/5 hover:bg-white/10 border border-white/15 text-slate-200">Load Latest from GitHub</button>
+          <button type="button" onclick="forgetGitHubToken()" class="px-4 py-3 rounded-xl font-semibold text-xs border border-rose-500/35 text-rose-300 hover:bg-rose-500/10">Forget Saved Token</button>
+        </div>
+
+        <div id="gh-result" class="hidden rounded-2xl p-4 text-xs font-mono border"></div>
+
+        <details class="rounded-2xl border border-white/10 bg-obsidian-950/60 p-4 text-xs text-slate-300 leading-relaxed">
+          <summary class="cursor-pointer font-bold text-saffron select-none">One-Time Setup: How to create your free GitHub publishing token (60 seconds)</summary>
+          <ol class="list-decimal list-inside space-y-1.5 mt-3">
+            <li>Sign in to GitHub → <strong>Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token</strong>.</li>
+            <li>Give it a name like <code class="font-mono text-white">Indian Geostrat Publisher</code> and set Expiration (e.g. 1 year).</li>
+            <li>Under <strong>Repository access</strong>, choose <strong>Only select repositories</strong> → pick <code class="font-mono text-white">IndianGeostrat/indiangeostrat</code>.</li>
+            <li>Under <strong>Permissions → Repository permissions</strong>, set <strong>Contents</strong> to <strong>Read and write</strong>.</li>
+            <li>Generate, copy the token, and paste it above. Every daily publish goes live in ~30 seconds with <strong>no usage limits</strong>!</li>
+          </ol>
+        </details>
+      </div>
+
+      <!-- Option B: Download / Import JSON (Zero Token) -->
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="panel rounded-3xl p-6 space-y-4">
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-sky-500/15 text-sky-300 border border-sky-500/30">ZERO TOKEN · MANUAL UPLOAD</span>
+          <h3 class="font-serif text-xl font-extrabold text-white">Download or Import <code class="font-mono text-saffron">editions.json</code></h3>
+          <p class="text-xs text-slate-400 leading-relaxed">Don’t want to use a token? Download <code class="font-mono text-white">editions.json</code> and drag-and-drop it into your GitHub repo or Cloudflare Pages project.</p>
+          <div class="flex flex-wrap gap-2.5">
+            <button type="button" onclick="downloadEditionsJson()" class="px-4 py-2.5 rounded-xl bg-saffron text-slate-950 text-xs font-extrabold">Download editions.json</button>
+            <button type="button" onclick="copyEditionsJson()" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-bold">Copy JSON</button>
+            <label class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-bold cursor-pointer">
+              Import JSON
+              <input id="import-json-input" type="file" accept=".json,application/json" class="hidden" onchange="importEditionsJson(event)">
+            </label>
+          </div>
+          <button type="button" onclick="resetDraftToLive()" class="text-[11px] font-semibold text-slate-400 hover:text-rose-300 underline">Discard local draft &amp; reload live editions.json</button>
+        </div>
+
+        <div class="panel rounded-3xl p-6 space-y-3">
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-purple-500/15 text-purple-300 border border-purple-500/30">FREE DOMAIN GUIDE</span>
+          <h3 class="font-serif text-xl font-extrabold text-white">Keep It Free Forever</h3>
+          <ul class="text-xs text-slate-300 space-y-2 leading-relaxed">
+            <li>• <strong class="text-white">GitHub Pages (Already Live):</strong> <a href="https://indiangeostrat.github.io/indiangeostrat/" target="_blank" rel="noopener" class="text-saffron underline">indiangeostrat.github.io/indiangeostrat/</a> — free HTTPS &amp; unlimited public workflow minutes.</li>
+            <li>• <strong class="text-white">Cloudflare Pages (Unlimited Bandwidth):</strong> Drag &amp; drop this folder to get a free <code class="font-mono text-white">indiangeostrat.pages.dev</code> URL.</li>
+            <li>• <strong class="text-white">Free Custom Domain:</strong> Point a free <code class="font-mono text-white">dpdns.org</code> (same provider as <code class="font-mono text-white">geostratai.dpdns.org</code>) or <code class="font-mono text-white">eu.org</code> domain via Cloudflare DNS or GitHub <code class="font-mono text-white">CNAME</code>.</li>
+            <li>• <strong class="text-white">Zero-Click Drive Sync:</strong> Paste <code class="font-mono text-white">Code.gs</code> into Google Apps Script (folder ID is already pre-filled!) so uploading a dated PDF auto-publishes it.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Raw JSON Preview -->
+      <div class="panel rounded-3xl p-6 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="font-mono text-xs font-bold uppercase tracking-widest text-slate-300">Preview: editions.json</h3>
+          <span id="json-size" class="font-mono text-[11px] text-slate-400"></span>
+        </div>
+        <textarea id="json-preview" readonly rows="10" class="field font-mono text-[11px] leading-relaxed"></textarea>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-slate-900 border border-white/15 text-white text-xs sm:text-sm font-bold shadow-2xl opacity-0 translate-y-10 pointer-events-none transition-all duration-300"></div>
+
+  <script>
+    'use strict';
+    const DRAFT_KEY = 'ig_publisher_draft_v2';
+    const GH_CFG_KEY = 'ig_publisher_gh_cfg_v1';
+    const GH_TOKEN_KEY = 'ig_publisher_gh_token_v1';
+    const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+    const FALLBACK_DATA = {
+      schemaVersion: 2,
+      site: {
+        name: 'Indian Geostrat',
+        canonicalUrl: 'https://indiangeostrat.github.io/indiangeostrat/',
+        githubRepo: 'IndianGeostrat/indiangeostrat',
+        githubBranch: 'main',
+        updatedAt: new Date().toISOString(),
+        tickerAnnouncement: '',
+        dailyHeadline: '',
+        dailyBriefingText: '',
+        fallbackDriveUrl: 'https://drive.google.com/drive/folders/1U1QpLOE2BYQ7E00MIEyGSkva1Z5CxGCc?usp=drive_link',
+        driveFeedUrl: '',
+        priceInr: 10,
+        freeTrialDays: 30,
+        festiveTheme: true
+      },
+      editions: {
+        '2026-08-26': { url: 'https://drive.google.com/drive/folders/1Uk8a4_KIQM1btwTeoHAa2xs7mTVPKEiZ?usp=drive_link', title: 'August 26, 2026 Edition', languages: ['eng','hin','ben'], papers: {}, notes: '' },
+        '2026-08-27': { url: 'https://drive.google.com/drive/folders/1EvqBBptoH4hyShYMkTcf-gZ14XVC0_N0?usp=drive_link', title: 'August 27, 2026 Edition', languages: ['eng','hin','ben'], papers: {}, notes: '' },
+        '2026-08-28': { url: 'https://drive.google.com/drive/folders/1G_Oym3M0gBjI9B5aQnTxSbzrWUWjy22F?usp=drive_link', title: 'August 28, 2026 Edition', languages: ['eng','hin','ben'], papers: {}, notes: '' },
+        '2026-08-29': { url: 'https://drive.google.com/drive/folders/1lfo7E0nlllfLtoTaEOA9mGLTQFbWu65Z?usp=drive_link', title: 'August 29, 2026 Edition', languages: ['eng','hin','ben'], papers: {}, notes: '' },
+        '2026-08-30': { url: 'https://drive.google.com/drive/folders/1bjNGwWjE5J6Q0HCIPXSCnQ-WxrZ1LZCJ?usp=drive_link', title: 'August 30, 2026 Edition', languages: ['eng','hin','ben'], papers: {}, notes: '' },
+        '2026-08-31': { url: 'https://drive.google.com/drive/folders/10Y4z7LsfM3Kbsb7BKORcACVYRZPHq87I?usp=drive_link', title: 'August 31, 2026 Edition', languages: ['eng','hin','ben'], papers: {}, notes: '' },
+        '2026-09-01': { url: 'https://drive.google.com/drive/folders/1f03HiqnI0nBaFwY3yfAI1JZwFtEo2-KJ?usp=drive_link', title: 'September 1, 2026 Edition', languages: ['eng','hin','ben'], papers: {}, notes: '' },
+        '2026-09-02': { url: 'https://drive.google.com/drive/folders/1VhyTjS_IKcoOmd9p-Il2wNz7WR8tED_i?usp=drive_link', title: 'September 2, 2026 Edition', languages: ['eng','hin','ben'], papers: {}, notes: '' },
+        '2026-09-12': { url: 'https://drive.google.com/drive/folders/115K7eZCwSWNImqOKfY5xFTvMC3qmAX0A?usp=drive_link', title: 'September 12, 2026 Edition', languages: ['eng','hin','ben'], papers: {}, notes: '' },
+        '2026-09-13': { url: 'https://drive.google.com/drive/folders/16Xcv5uf5ihGSAa1eHoraVBBtKNxmUBmi?usp=drive_link', title: 'September 13, 2026 Edition', languages: ['eng','hin','ben'], papers: {}, notes: '' },
+        '2026-09-14': { url: 'https://drive.google.com/drive/folders/194xa1RjfoWh9G3dqpGii6vp2oXjn701u', title: 'September 14, 2026 Edition', languages: ['eng','hin','ben'], papers: {}, notes: '' },
+        '2026-09-15': { url: 'https://drive.google.com/drive/folders/1cFvqwMuoXKoRnsEpgjaGbiIJNYyDEB_I?usp=drive_link', title: 'September 15, 2026 Edition', languages: ['eng','hin','ben'], papers: {}, notes: '' },
+        '2026-09-16': { url: 'https://drive.google.com/drive/folders/1HtQCoLuOXh5z2sA3p_eBRngXBifDd-Rm?usp=drive_link', title: 'September 16, 2026 Edition', languages: ['eng','hin','ben'], papers: {}, notes: '' },
+        '2026-09-17': { url: 'https://drive.google.com/drive/folders/1cSOxQNhWXNB1aDHKA2-ZH8cgB4klQQpH?usp=drive_link', title: 'September 17, 2026 Edition', languages: ['eng','hin','ben'], papers: {}, notes: '' },
+        '2026-09-18': { url: 'https://drive.google.com/drive/folders/1CBZ1Ctb79h4M3QN8tZOZpIZy-EF-TP5v?usp=drive_link', title: 'September 18, 2026 Edition', languages: ['eng','hin','ben'], papers: {}, notes: '' },
+        '2026-09-19': { url: 'https://drive.google.com/drive/folders/1n0IQmbGemL5CT4AVjI2smS81nYpkK5tO?usp=drive_link', title: 'September 19, 2026 Edition', languages: ['eng','hin','ben'], papers: {}, notes: '' },
+        '2026-09-20': { url: 'https://drive.google.com/drive/folders/1UKIKjkTsVEcJCNZRsQF_4ypuHBmbil2O?usp=drive_link', title: 'September 20, 2026 Edition', languages: ['eng','hin','ben'], papers: {}, notes: '' },
+        '2026-09-21': { url: 'https://drive.google.com/drive/folders/1c9CFhBrTdAw4PEoVgJR2Y4EnjRIIHoDF?usp=drive_link', title: 'September 21, 2026 Edition', languages: ['eng','hin','ben'], papers: {}, notes: '' },
+        '2026-09-22': { url: 'https://drive.google.com/drive/folders/1ejeC_p2ZdeFe27RtQON-tZ_2N6fpmxil?usp=drive_link', title: 'September 22, 2026 Edition', languages: ['eng','hin','ben'], papers: {}, notes: '' },
+        '2026-09-23': { url: 'https://drive.google.com/drive/folders/1SDy_M1o9yTefC4wgj3akXrs_38n8fw3V?usp=drive_link', title: 'September 23, 2026 Edition', languages: ['eng','hin','ben'], papers: {}, notes: '' },
+        '2026-09-24': { url: 'https://drive.google.com/drive/folders/1c_IAXmF0YTcwNMBFWIWLo1FxkWxZ6jn7?usp=drive_link', title: 'September 24, 2026 Edition', languages: ['eng','hin','ben'], papers: {}, notes: '' },
+        '2026-09-25': { url: 'https://drive.google.com/drive/folders/1Izx9STuTLVPmqDkcgPxMT2wAQQbV-p_r?usp=drive_link', title: 'September 25, 2026 Edition', languages: ['eng','hin','ben'], papers: {}, notes: '' },
+        '2026-09-26': { url: 'https://drive.google.com/drive/folders/1NBiMZYJegcpSweblanrzmAWMenXOKMTc?usp=drive_link', title: 'September 26, 2026 Edition', languages: ['eng','hin','ben'], papers: {}, notes: '' }
+      }
+    };
+
+    let data = structuredClone(FALLBACK_DATA);
+    let dirty = false;
+    let sourceLabel = 'Seed fallback';
+
+    const $ = id => document.getElementById(id);
+
+    function esc(s) {
+      return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+    }
+
+    function safeUrl(raw) {
+      const s = String(raw || '').trim();
+      if (!s) return '';
+      try {
+        const u = new URL(s);
+        return (u.protocol === 'https:' || u.protocol === 'http:') ? u.href : '';
+      } catch { return ''; }
+    }
+
+    function getISTDateKey(offsetDays = 0) {
+      const now = new Date();
+      const istMs = now.getTime() + (now.getTimezoneOffset() * 60000) + (5.5 * 3600000) + (offsetDays * 86400000);
+      const d = new Date(istMs);
+      return `${d.getUTCFullYear()}-${String(d.getUTCMonth()+1).padStart(2,'0')}-${String(d.getUTCDate()).padStart(2,'0')}`;
+    }
+
+    function formatHuman(iso) {
+      const [y, m, d] = String(iso || '').split('-').map(Number);
+      if (!y || !m || !d) return iso;
+      return `${MONTHS[m-1]} ${d}, ${y}`;
+    }
+
+    function toast(msg, type = 'info') {
+      const el = $('toast');
+      el.textContent = msg;
+      el.className = 'fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl text-xs sm:text-sm font-bold shadow-2xl transition-all duration-300 border ' +
+        (type === 'ok' ? 'bg-emerald-950 border-emerald-400/40 text-emerald-200' :
+         type === 'err' ? 'bg-rose-950 border-rose-400/40 text-rose-200' :
+         'bg-slate-900 border-white/15 text-white');
+      setTimeout(() => { el.classList.add('opacity-0','translate-y-10','pointer-events-none'); }, 4200);
+    }
+
+    function normalizePayload(raw) {
+      const base = structuredClone(FALLBACK_DATA);
+      if (!raw || typeof raw !== 'object') return base;
+      const incomingSite = raw.site && typeof raw.site === 'object' ? raw.site : {};
+      const incomingEditions = raw.editions && typeof raw.editions === 'object' ? raw.editions : (raw.schemaVersion ? {} : raw);
+      const cleanEditions = {};
+      Object.entries(incomingEditions).forEach(([k, v]) => {
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(k)) return;
+        if (typeof v === 'string') {
+          const u = safeUrl(v);
+          if (u) cleanEditions[k] = { url: u, title: `${formatHuman(k)} Edition`, languages: ['eng','hin','ben'], papers: {}, notes: '' };
+        } else if (v && typeof v === 'object') {
+          const papers = {};
+          if (v.papers && typeof v.papers === 'object') {
+            ['eng','hin','ben'].forEach(l => {
+              const pu = safeUrl(v.papers[l]);
+              if (pu) papers[l] = pu;
+            });
+          }
+          const url = safeUrl(v.url) || papers.eng || papers.hin || papers.ben || '';
+          const langs = Array.isArray(v.languages) && v.languages.length
+            ? v.languages.filter(l => ['eng','hin','ben'].includes(l))
+            : ['eng','hin','ben'];
+          if (url || Object.keys(papers).length) {
+            cleanEditions[k] = {
+              url,
+              title: String(v.title || `${formatHuman(k)} Edition`).slice(0, 120),
+              languages: langs.length ? langs : ['eng','hin','ben'],
+              papers,
+              notes: String(v.notes || '').slice(0, 500)
+            };
+          }
+        }
+      });
+      return {
+        schemaVersion: 2,
+        site: {
+          ...base.site,
+          ...incomingSite,
+          canonicalUrl: safeUrl(incomingSite.canonicalUrl) || base.site.canonicalUrl,
+          fallbackDriveUrl: safeUrl(incomingSite.fallbackDriveUrl) || base.site.fallbackDriveUrl,
+          driveFeedUrl: safeUrl(incomingSite.driveFeedUrl) || '',
+          festiveTheme: incomingSite.festiveTheme !== false,
+          priceInr: Number.isFinite(Number(incomingSite.priceInr)) ? Number(incomingSite.priceInr) : base.site.priceInr,
+          freeTrialDays: Number.isFinite(Number(incomingSite.freeTrialDays)) ? Number(incomingSite.freeTrialDays) : base.site.freeTrialDays,
+        },
+        editions: cleanEditions
+      };
+    }
+
+    function sortedPayload() {
+      const sortedEditions = {};
+      Object.keys(data.editions).sort().forEach(k => { sortedEditions[k] = data.editions[k]; });
+      return {
+        schemaVersion: 2,
+        site: { ...data.site, updatedAt: new Date().toISOString() },
+        editions: sortedEditions
+      };
+    }
+
+    function saveDraft(isDirty = true) {
+      dirty = isDirty;
+      data.site.updatedAt = new Date().toISOString();
+      try { localStorage.setItem(DRAFT_KEY, JSON.stringify(sortedPayload())); } catch {}
+      updateStatsAndPreview();
+    }
+
+    function setTab(name) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('hidden', p.id !== 'tab-' + name));
+      if (name === 'archive') renderArchiveTable();
+      if (name === 'publish') updateJsonPreview();
+      if (name === 'settings') populateSettingsForm();
+    }
+    function openPublishTab() { setTab('publish'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+
+    document.querySelectorAll('.tab-btn').forEach(b => {
+      b.addEventListener('click', () => setTab(b.dataset.tab));
+    });
+
+    function getBaseSiteUrl() {
+      const c = safeUrl(data.site.canonicalUrl) || 'https://indiangeostrat.github.io/indiangeostrat/';
+      return c.endsWith('/') ? c : c + '/';
+    }
+
+    function setEditorDateOffset(offsetDays) {
+      const key = getISTDateKey(offsetDays);
+      loadEditionIntoForm(key);
+    }
+
+    function loadEditionIntoForm(dateKey) {
+      $('ed-date').value = dateKey;
+      const e = data.editions[dateKey];
+      if (e) {
+        $('ed-title').value = e.title || '';
+        $('ed-url').value = e.url || '';
+        $('ed-notes').value = e.notes || '';
+        $('lang-eng').checked = (e.languages || ['eng','hin','ben']).includes('eng');
+        $('lang-hin').checked = (e.languages || ['eng','hin','ben']).includes('hin');
+        $('lang-ben').checked = (e.languages || ['eng','hin','ben']).includes('ben');
+        $('ed-paper-eng').value = e.papers?.eng || '';
+        $('ed-paper-hin').value = e.papers?.hin || '';
+        $('ed-paper-ben').value = e.papers?.ben || '';
+      } else {
+        $('ed-title').value = `${formatHuman(dateKey)} Edition`;
+        $('ed-url').value = '';
+        $('ed-notes').value = '';
+        $('lang-eng').checked = true;
+        $('lang-hin').checked = true;
+        $('lang-ben').checked = true;
+        $('ed-paper-eng').value = '';
+        $('ed-paper-hin').value = '';
+        $('ed-paper-ben').value = '';
+      }
+      renderPreviewCard();
+      updateShareLinks();
+    }
+
+    function clearEditionForm() {
+      loadEditionIntoForm(getISTDateKey(0));
+      toast('Form reset to today (IST).');
+    }
+
+    function readEditorForm() {
+      const dateKey = $('ed-date').value.trim();
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(dateKey)) return { error: 'Please select a valid date.' };
+      const papers = {};
+      ['eng','hin','ben'].forEach(l => {
+        const raw = $('ed-paper-' + l).value.trim();
+        if (raw) {
+          const valid = safeUrl(raw);
+          if (!valid) return;
+          papers[l] = valid;
+        }
+      });
+      const mainRaw = $('ed-url').value.trim();
+      const mainUrl = mainRaw ? safeUrl(mainRaw) : '';
+      if (mainRaw && !mainUrl) return { error: 'Main link must start with https:// or http://' };
+      const resolvedUrl = mainUrl || papers.eng || papers.hin || papers.ben || '';
+      if (!resolvedUrl) return { error: 'Paste at least one https:// Google Drive or PDF link.' };
+
+      const languages = ['eng','hin','ben'].filter(l => $('lang-' + l).checked || papers[l]);
+      if (!languages.length) return { error: 'Select at least one language (ENG, HIN, or BEN).' };
+
+      return {
+        dateKey,
+        entry: {
+          url: resolvedUrl,
+          title: $('ed-title').value.trim() || `${formatHuman(dateKey)} Edition`,
+          languages,
+          papers,
+          notes: $('ed-notes').value.trim()
+        }
+      };
+    }
+
+    function saveEditionFromForm() {
+      const res = readEditorForm();
+      if (res.error) { toast(res.error, 'err'); return false; }
+      data.editions[res.dateKey] = res.entry;
+      saveDraft(true);
+      $('gh-message').value = `Publish ${formatHuman(res.dateKey)} newspaper edition`;
+      toast(`Saved ${res.dateKey} to draft! Click "Publish Live" to push it to your site.`, 'ok');
+      return true;
+    }
+
+    function saveAndGoPublish() {
+      if (saveEditionFromForm()) openPublishTab();
+    }
+
+    $('edition-form').addEventListener('submit', e => {
+      e.preventDefault();
+      saveEditionFromForm();
+    });
+    ['ed-date','ed-title','ed-url','ed-notes','lang-eng','lang-hin','lang-ben','ed-paper-eng','ed-paper-hin','ed-paper-ben'].forEach(id => {
+      $(id).addEventListener('input', () => { renderPreviewCard(); updateShareLinks(); });
+      $(id).addEventListener('change', () => { renderPreviewCard(); updateShareLinks(); });
+    });
+
+    function renderPreviewCard() {
+      const dateKey = $('ed-date').value || getISTDateKey(0);
+      const [y, m, d] = dateKey.split('-').map(Number);
+      const title = $('ed-title').value.trim() || `${formatHuman(dateKey)} Edition`;
+      const notes = $('ed-notes').value.trim();
+      const langs = ['eng','hin','ben'].filter(l => $('lang-' + l).checked || $('ed-paper-' + l).value.trim());
+      const papersCount = ['eng','hin','ben'].filter(l => $('ed-paper-' + l).value.trim()).length;
+      const isToday = dateKey === getISTDateKey(0);
+      const dot = (l, cls) => langs.includes(l) ? `<span class="w-2.5 h-2.5 rounded-full ${cls}"></span>` : `<span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>`;
+      $('edition-preview').innerHTML = `
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <p class="font-mono text-[10px] uppercase tracking-widest text-saffron">${isToday ? "Today's Edition · " : ''}${esc(dateKey)}</p>
+            <p class="font-serif font-extrabold text-3xl text-white mt-1">${d || '--'} <span class="text-lg font-sans font-semibold text-slate-300">${MONTHS[(m||1)-1].slice(0,3)} ${y||''}</span></p>
+          </div>
+          <div class="flex items-center gap-1.5 pt-1" title="ENG / HIN / BEN">
+            ${dot('eng','bg-saffron')}${dot('hin','bg-emerald-500')}${dot('ben','bg-sky-400')}
+          </div>
+        </div>
+        <p class="text-sm font-bold text-white">${esc(title)}</p>
+        ${notes ? `<p class="text-xs text-slate-300 leading-relaxed">${esc(notes)}</p>` : ''}
+        <div class="pt-2 border-t border-white/10 flex items-center justify-between text-[11px] font-mono text-slate-400">
+          <span>${papersCount ? `${papersCount} separate language link${papersCount>1?'s':''}` : 'Main Drive Folder Link'}</span>
+          <span class="text-emerald-400">${langs.map(x => x.toUpperCase()).join(' · ') || '—'}</span>
+        </div>
+      `;
+    }
+
+    function updateShareLinks() {
+      const base = getBaseSiteUrl();
+      const dateKey = $('ed-date').value || getISTDateKey(0);
+      $('share-today-url').value = `${base}?edition=today`;
+      $('share-date-url').value = `${base}?date=${dateKey}`;
+    }
+
+    function renderArchiveTable() {
+      const q = ($('archive-search').value || '').trim().toLowerCase();
+      const keys = Object.keys(data.editions).sort().reverse().filter(k => {
+        if (!q) return true;
+        const e = data.editions[k];
+        return k.includes(q) || formatHuman(k).toLowerCase().includes(q) || (e.title||'').toLowerCase().includes(q) || (e.notes||'').toLowerCase().includes(q);
+      });
+      if (!keys.length) {
+        $('archive-list').innerHTML = `<p class="text-center text-sm text-slate-400 py-10">No editions matched your search.</p>`;
+        return;
+      }
+      const todayKey = getISTDateKey(0);
+      $('archive-list').innerHTML = keys.map(k => {
+        const e = data.editions[k];
+        const langs = (e.languages || []).map(l => l.toUpperCase()).join(' · ');
+        const url = safeUrl(e.url);
+        return `
+          <div class="rounded-2xl border border-white/10 bg-obsidian-950/60 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-mono text-xs font-bold text-saffron">${esc(k)}</span>
+                ${k === todayKey ? '<span class="px-2 py-0.5 rounded-full text-[9px] font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">TODAY</span>' : ''}
+                <span class="text-sm font-bold text-white truncate">${esc(e.title || formatHuman(k))}</span>
+              </div>
+              <p class="text-[11px] font-mono text-slate-400 mt-1 truncate">${esc(langs || 'ALL')} · ${esc(url || 'Language links')}</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              ${url ? `<a href="${esc(url)}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-white/15 bg-white/5 hover:bg-white/10 text-slate-200">Test</a>` : ''}
+              <button type="button" onclick="editEdition('${esc(k)}')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-saffron/20 text-saffron border border-saffron/35 hover:bg-saffron/30">Edit</button>
+              <button type="button" onclick="deleteEdition('${esc(k)}')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-500/15 text-rose-300 border border-rose-500/30 hover:bg-rose-500/25">Delete</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function editEdition(key) {
+      setTab('editor');
+      loadEditionIntoForm(key);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function deleteEdition(key) {
+      if (!confirm(`Delete edition ${formatHuman(key)} (${key}) from draft?`)) return;
+      delete data.editions[key];
+      saveDraft(true);
+      renderArchiveTable();
+      toast(`Removed ${key} from draft. Publish live to update the website.`);
+    }
+
+    function populateSettingsForm() {
+      $('set-ticker').value = data.site.tickerAnnouncement || '';
+      $('set-headline').value = data.site.dailyHeadline || '';
+      $('set-canonical').value = data.site.canonicalUrl || 'https://indiangeostrat.github.io/indiangeostrat/';
+      $('set-briefing').value = data.site.dailyBriefingText || '';
+      $('set-fallback').value = data.site.fallbackDriveUrl || '';
+      $('set-drive-feed').value = data.site.driveFeedUrl || '';
+      $('set-price').value = data.site.priceInr ?? 10;
+      $('set-trial').value = data.site.freeTrialDays ?? 30;
+      $('set-festive').checked = data.site.festiveTheme !== false;
+    }
+
+    $('settings-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const canonical = $('set-canonical').value.trim();
+      const fallback = $('set-fallback').value.trim();
+      const driveFeed = $('set-drive-feed').value.trim();
+      if (canonical && !safeUrl(canonical)) return toast('Canonical URL must start with https://', 'err');
+      if (fallback && !safeUrl(fallback)) return toast('Fallback Drive URL must start with https://', 'err');
+      if (driveFeed && !safeUrl(driveFeed)) return toast('Apps Script URL must start with https://', 'err');
+
+      data.site.tickerAnnouncement = $('set-ticker').value.trim();
+      data.site.dailyHeadline = $('set-headline').value.trim();
+      data.site.canonicalUrl = canonical || 'https://indiangeostrat.github.io/indiangeostrat/';
+      data.site.dailyBriefingText = $('set-briefing').value.trim();
+      data.site.fallbackDriveUrl = fallback || FALLBACK_DATA.site.fallbackDriveUrl;
+      data.site.driveFeedUrl = driveFeed;
+      data.site.priceInr = Math.max(0, Number($('set-price').value) || 0);
+      data.site.freeTrialDays = Math.max(0, Number($('set-trial').value) || 0);
+      data.site.festiveTheme = $('set-festive').checked;
+
+      saveDraft(true);
+      updateShareLinks();
+      toast('Site settings saved to draft!', 'ok');
+    });
+
+    function updateJsonPreview() {
+      const txt = JSON.stringify(sortedPayload(), null, 2);
+      $('json-preview').value = txt;
+      $('json-size').textContent = `${(txt.length / 1024).toFixed(1)} KB · ${Object.keys(data.editions).length} editions`;
+    }
+
+    function updateStatsAndPreview() {
+      const keys = Object.keys(data.editions).sort();
+      const todayKey = getISTDateKey(0);
+      $('ist-today-badge').textContent = `IST ${todayKey}`;
+      $('stat-total').textContent = String(keys.length);
+      $('stat-latest').textContent = keys.length ? keys[keys.length - 1] : 'None';
+      $('stat-today').textContent = data.editions[todayKey] ? 'Published ✓' : 'Not linked yet';
+      $('stat-today').className = 'text-sm font-bold mt-2 truncate ' + (data.editions[todayKey] ? 'text-emerald-400' : 'text-amber-300');
+      $('stat-source').textContent = dirty ? 'Local Draft (Unpublished)' : sourceLabel;
+      $('unsaved-pill').classList.toggle('hidden', !dirty);
+      updateJsonPreview();
+      updateShareLinks();
+      renderPreviewCard();
+    }
+
+    function copyTextById(id, okMsg) {
+      const val = $(id).value;
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(val).then(() => toast(okMsg, 'ok')).catch(() => fallbackCopy(val, okMsg));
+      } else fallbackCopy(val, okMsg);
+    }
+    function fallbackCopy(val, okMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = val; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); toast(okMsg, 'ok'); } catch {}
+      ta.remove();
+    }
+
+    function copyEditionsJson() {
+      const txt = JSON.stringify(sortedPayload(), null, 2);
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(txt).then(() => toast('editions.json copied to clipboard!', 'ok')).catch(() => fallbackCopy(txt, 'editions.json copied!'));
+      } else fallbackCopy(txt, 'editions.json copied!');
+    }
+
+    function downloadEditionsJson() {
+      const txt = JSON.stringify(sortedPayload(), null, 2) + '\n';
+      const blob = new Blob([txt], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'editions.json';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 300);
+      toast('Downloaded editions.json! Upload it to GitHub or Cloudflare Pages.', 'ok');
+    }
+
+    function importEditionsJson(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || ''));
+          data = normalizePayload(parsed);
+          saveDraft(true);
+          populateSettingsForm();
+          loadEditionIntoForm(getISTDateKey(0));
+          renderArchiveTable();
+          toast(`Imported ${Object.keys(data.editions).length} editions!`, 'ok');
+        } catch (err) {
+          toast('Invalid JSON file: ' + err.message, 'err');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function loadGitHubConfig() {
+      let cfg = {};
+      try { cfg = JSON.parse(localStorage.getItem(GH_CFG_KEY) || '{}'); } catch {}
+      $('gh-repo').value = cfg.repo || data.site.githubRepo || 'IndianGeostrat/indiangeostrat';
+      $('gh-branch').value = cfg.branch || data.site.githubBranch || 'main';
+      $('gh-path').value = cfg.path || 'editions.json';
+      $('gh-message').value = `Publish daily edition ${getISTDateKey(0)}`;
+      const savedToken = localStorage.getItem(GH_TOKEN_KEY) || sessionStorage.getItem(GH_TOKEN_KEY) || '';
+      $('gh-token').value = savedToken;
+    }
+
+    function saveGitHubConfig() {
+      const repo = $('gh-repo').value.trim();
+      const branch = $('gh-branch').value.trim() || 'main';
+      const path = $('gh-path').value.trim().replace(/^\/+/, '') || 'editions.json';
+      localStorage.setItem(GH_CFG_KEY, JSON.stringify({ repo, branch, path }));
+      const token = $('gh-token').value.trim();
+      if (token) {
+        if ($('gh-remember').checked) {
+          localStorage.setItem(GH_TOKEN_KEY, token);
+          sessionStorage.removeItem(GH_TOKEN_KEY);
+        } else {
+          sessionStorage.setItem(GH_TOKEN_KEY, token);
+          localStorage.removeItem(GH_TOKEN_KEY);
+        }
+      }
+      return { repo, branch, path, token };
+    }
+
+    function forgetGitHubToken() {
+      localStorage.removeItem(GH_TOKEN_KEY);
+      sessionStorage.removeItem(GH_TOKEN_KEY);
+      $('gh-token').value = '';
+      toast('Saved GitHub token cleared from this browser.');
+    }
+
+    function setGhStatus(html, kind = 'info') {
+      const box = $('gh-result');
+      box.classList.remove('hidden');
+      box.className = 'rounded-2xl p-4 text-xs font-mono border leading-relaxed ' +
+        (kind === 'ok' ? 'bg-emerald-950/60 border-emerald-400/40 text-emerald-200' :
+         kind === 'err' ? 'bg-rose-950/60 border-rose-400/40 text-rose-200' :
+         'bg-slate-900/70 border-white/15 text-slate-200');
+      box.innerHTML = html;
+    }
+
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = '';
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin);
+    }
+
+    function base64ToUtf8(b64) {
+      const clean = String(b64 || '').replace(/\s+/g, '');
+      const bin = atob(clean);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder().decode(bytes);
+    }
+
+    async function pullFromGitHub() {
+      const { repo, branch, path, token } = saveGitHubConfig();
+      if (!/^[^/]+\/[^/]+$/.test(repo)) return toast('Enter repo as owner/name.', 'err');
+      setGhStatus('Fetching latest file from GitHub…');
+      try {
+        const headers = { Accept: 'application/vnd.github+json' };
+        if (token) headers.Authorization = `Bearer ${token}`;
+        const url = `https://api.github.com/repos/${repo}/contents/${encodeURIComponent(path).replace(/%2F/g,'/')}?ref=${encodeURIComponent(branch)}`;
+        const res = await fetch(url, { headers, cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status} — ${res.status === 404 ? 'editions.json not uploaded yet (click Publish Live to create it!)' : 'check repo/token permissions'}`);
+        const json = await res.json();
+        data = normalizePayload(JSON.parse(base64ToUtf8(json.content)));
+        sourceLabel = `GitHub (${repo})`;
+        dirty = false;
+        localStorage.removeItem(DRAFT_KEY);
+        populateSettingsForm();
+        loadEditionIntoForm(getISTDateKey(0));
+        updateStatsAndPreview();
+        setGhStatus(`Loaded <strong>${Object.keys(data.editions).length} editions</strong> from <code class="text-saffron">${esc(repo)}:${esc(path)}</code>.`, 'ok');
+        toast('Loaded latest editions from GitHub!', 'ok');
+      } catch (err) {
+        setGhStatus('Error: ' + esc(err.message), 'err');
+        toast(err.message, 'err');
+      }
+    }
+
+    async function publishToGitHub() {
+      const { repo, branch, path, token } = saveGitHubConfig();
+      if (!/^[^/]+\/[^/]+$/.test(repo)) return toast('Enter repo as owner/name (e.g. IndianGeostrat/indiangeostrat).', 'err');
+      if (!token) return toast('Paste your fine-grained GitHub token first (or use Download editions.json).', 'err');
+
+      const btn = $('btn-gh-publish');
+      btn.disabled = true;
+      btn.textContent = 'Publishing…';
+      setGhStatus('Connecting to GitHub API…');
+
+      try {
+        const apiUrl = `https://api.github.com/repos/${repo}/contents/${encodeURIComponent(path).replace(/%2F/g,'/')}`;
+        const headers = {
+          Accept: 'application/vnd.github+json',
+          Authorization: `Bearer ${token}`,
+          'Content-Type': 'application/json'
+        };
+
+        let existingSha = undefined;
+        const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, { headers, cache: 'no-store' });
+        if (getRes.ok) {
+          const existing = await getRes.json();
+          existingSha = existing.sha;
+        } else if (getRes.status !== 404) {
+          throw new Error(`Could not inspect ${path} (HTTP ${getRes.status}). Check token Contents Read/Write permission.`);
+        }
+
+        const payload = sortedPayload();
+        payload.site.githubRepo = repo;
+        payload.site.githubBranch = branch;
+        const contentStr = JSON.stringify(payload, null, 2) + '\n';
+        const message = $('gh-message').value.trim() || `Publish newspaper edition ${getISTDateKey(0)}`;
+
+        const putBody = {
+          message,
+          content: utf8ToBase64(contentStr),
+          branch
+        };
+        if (existingSha) putBody.sha = existingSha;
+
+        const putRes = await fetch(apiUrl, {
+          method: 'PUT',
+          headers,
+          body: JSON.stringify(putBody)
+        });
+        const putData = await putRes.json().catch(() => ({}));
+        if (!putRes.ok) {
+          throw new Error(putData.message || `GitHub returned HTTP ${putRes.status}`);
+        }
+
+        data = payload;
+        dirty = false;
+        sourceLabel = `Live (${repo})`;
+        localStorage.removeItem(DRAFT_KEY);
+        updateStatsAndPreview();
+
+        const liveUrl = getBaseSiteUrl();
+        const commitUrl = putData?.commit?.html_url || '';
+        setGhStatus(
+          `✓ <strong>Published live!</strong> GitHub Pages updates in ~30–60 seconds.<br>` +
+          `• Live Site: <a href="${esc(liveUrl)}" target="_blank" rel="noopener" class="underline text-saffron">${esc(liveUrl)}</a><br>` +
+          (commitUrl ? `• Commit: <a href="${esc(commitUrl)}" target="_blank" rel="noopener" class="underline text-sky-300">${esc(commitUrl)}</a>` : ''),
+          'ok'
+        );
+        toast('Published live to GitHub Pages!', 'ok');
+      } catch (err) {
+        setGhStatus('Publish failed: ' + esc(err.message), 'err');
+        toast('Publish failed: ' + err.message, 'err');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Publish Live to Website Now';
+      }
+    }
+
+    async function resetDraftToLive() {
+      if (!confirm('Discard all unsaved local draft changes and reload live editions.json?')) return;
+      localStorage.removeItem(DRAFT_KEY);
+      dirty = false;
+      await initData(true);
+      toast('Reloaded live editions.json.', 'ok');
+    }
+
+    async function initData(skipDraft = false) {
+      if (!skipDraft) {
+        try {
+          const draft = localStorage.getItem(DRAFT_KEY);
+          if (draft) {
+            data = normalizePayload(JSON.parse(draft));
+            dirty = true;
+            sourceLabel = 'Local Draft';
+            populateSettingsForm();
+            loadEditionIntoForm(getISTDateKey(0));
+            loadGitHubConfig();
+            updateStatsAndPreview();
+            return;
+          }
+        } catch {}
+      }
+
+      try {
+        const res = await fetch(`./editions.json?_t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        data = normalizePayload(await res.json());
+        sourceLabel = 'Live editions.json';
+      } catch {
+        data = structuredClone(FALLBACK_DATA);
+        sourceLabel = 'Built-in Seed (local/offline)';
+      }
+      dirty = false;
+      populateSettingsForm();
+      loadEditionIntoForm(getISTDateKey(0));
+      loadGitHubConfig();
+      updateStatsAndPreview();
+    }
+
+    initData(false);
+  </script>
+</body>
+</html>

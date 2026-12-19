@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /publish.html
+
+Sitemap: https://indiangeostrat.github.io/indiangeostrat/sitemap.xml
